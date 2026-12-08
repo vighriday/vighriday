@@ -1,18 +1,14 @@
 {
   "schemaVersion": 1,
   "username": "vighriday",
-  "fetchedAt": "2026-12-07T17:29:08.782Z",
+  "fetchedAt": "2026-12-08T05:47:22.399Z",
   "window": {
-    "from": "2026-09-08",
-    "to": "2026-12-06",
+    "from": "2026-09-09",
+    "to": "2026-12-07",
     "timezone": "UTC",
     "completedDays": 90
   },
   "days": [
-    {
-      "date": "2026-09-08",
-      "count": 31
-    },
     {
       "date": "2026-09-09",
       "count": 1
@@ -368,9 +364,13 @@
     {
       "date": "2026-12-06",
       "count": 114
+    },
+    {
+      "date": "2026-12-07",
+      "count": 3
     }
   ],
-  "total": 1260,
+  "total": 1232,
   "activeDays": 81,
   "peakDaily": 237,
   "source": {
