@@ -30,7 +30,7 @@ The public HTML endpoint requires no token. A 90-day range needs one request nor
 ## Automation
 
 - **Verify profile:** read-only tests, README/asset checks, and deterministic artwork checks on changes.
-- **Refresh public activity:** daily at 05:37 UTC (11:07 IST), manually, or after changes to the generator. It fetches, validates, renders, tests, and atomically commits only the JSON snapshot and SVG using the repository's built-in `GITHUB_TOKEN`. No personal access token or external chart service is required.
+- **Refresh public activity:** once per UTC day, manually, or after changes to the generator. GitHub often starts scheduled runs 9–12 hours late, so the schedule retries every three hours from 00:37 UTC; a small check job skips the scheduled run when the snapshot already ends yesterday, so there is still at most one scheduled commit per day. It fetches, validates, renders, tests, and atomically commits only the JSON snapshot and SVG using the repository's built-in `GITHUB_TOKEN`. No personal access token or external chart service is required.
 
 There is one scheduled writer. It refuses an outdated checkout and never force-pushes. A failure is visible as a failed Action; the chart continues to show the last successful update. GitHub may delay schedules or disable them on inactive public repositories; the manual action can refresh the snapshot. Bot commits made with `GITHUB_TOKEN` do not recursively trigger workflows.
 

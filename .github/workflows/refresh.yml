@@ -2,7 +2,9 @@ name: Refresh public activity
 
 on:
   schedule:
-    - cron: '37 5 * * *'
+    # GitHub starts scheduled runs hours late (often 9-12h), so retry every
+    # 3h; the check job lets only the first run of each UTC day publish.
+    - cron: '37 */3 * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -18,12 +20,31 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: public-activity-writer
-  cancel-in-progress: true
-
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      due: ${{ steps.snapshot.outputs.due }}
+    steps:
+      - id: snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+        # Fails open: if the snapshot can't be read, refresh anyway.
+        run: |
+          to=$(gh api "repos/$GITHUB_REPOSITORY/contents/data/activity.json?ref=$GITHUB_SHA" -H 'Accept: application/vnd.github.raw' --jq .window.to) || to=
+          if [ "$EVENT" = schedule ] && [ "$to" = "$(date -u -d yesterday +%F)" ]; then due=false; else due=true; fi
+          echo "Snapshot ends ${to:-unknown}; refresh due: $due"
+          echo "due=$due" >> "$GITHUB_OUTPUT"
+
   refresh:
+    needs: check
+    if: needs.check.outputs.due == 'true'
+    # Job-level, so a no-op scheduled check never cancels a real refresh.
+    concurrency:
+      group: public-activity-writer
+      cancel-in-progress: true
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
