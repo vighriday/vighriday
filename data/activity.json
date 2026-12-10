@@ -1,18 +1,14 @@
 {
   "schemaVersion": 1,
   "username": "vighriday",
-  "fetchedAt": "2026-12-09T06:06:50.667Z",
+  "fetchedAt": "2026-12-10T14:50:24.388Z",
   "window": {
-    "from": "2026-09-10",
-    "to": "2026-12-08",
+    "from": "2026-09-11",
+    "to": "2026-12-09",
     "timezone": "UTC",
     "completedDays": 90
   },
   "days": [
-    {
-      "date": "2026-09-10",
-      "count": 1
-    },
     {
       "date": "2026-09-11",
       "count": 1
@@ -368,10 +364,14 @@
     {
       "date": "2026-12-08",
       "count": 1
+    },
+    {
+      "date": "2026-12-09",
+      "count": 0
     }
   ],
-  "total": 1232,
-  "activeDays": 81,
+  "total": 1231,
+  "activeDays": 80,
   "peakDaily": 237,
   "source": {
     "kind": "github-public-contribution-calendar",
